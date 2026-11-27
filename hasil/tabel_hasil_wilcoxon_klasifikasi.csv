@@ -1,0 +1,2 @@
+Uji_Komparatif,Taraf_Signifikansi_Alpha,Wilcoxon_W,Z_Score,P_Value,Keputusan_Statistik
+Klasifikasi MyoWare vs TOFscan,0.05,6,0,1,H0 DITERIMA: Tidak ada perbedaan signifikan (MyoWare Layak / Feasible)

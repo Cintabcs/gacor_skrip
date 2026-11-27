@@ -1,0 +1,6 @@
+Uji_Hipotesis,Median_Spearman,P_Value_Wilcoxon,Keterangan
+RMS-time vs 0,-0.02645749282249,0.94048098590044,Tidak Signifikan (p >= 0.05)
+MDF-time vs 0,0.00706964753491034,0.822760401784478,Tidak Signifikan (p >= 0.05)
+MNF-time vs 0,0.00713993088713376,0.50159130162695,Tidak Signifikan (p >= 0.05)
+RMS-time vs MDF-time,NaN,0.822760401784478,Tidak Signifikan (p >= 0.05)
+MDF-time vs MNF-time,NaN,0.354669395315246,Tidak Signifikan (p >= 0.05)

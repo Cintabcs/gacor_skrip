@@ -1,0 +1,27 @@
+=========================================================================
+     LAPORAN RESMI UJI WILCOXON SIGNED RANK TEST (THRESHOLD 0.54)        
+     Skripsi: Bakhitah Cinta Syahirah (NIM: 235150301111037)             
+=========================================================================
+
+1. METRIK EVALUASI KLASIFIKASI (CONFUSION MATRIX - THRESHOLD 0.54):
+   - Total Sampel Uji : 20 file (4 Pasien, 5 Fase)
+   - True Positive    : 5 file
+   - True Negative    : 4 file
+   - False Positive   : 9 file
+   - False Negative   : 2 file
+   - Akurasi          : 45.00%
+   - Sensitivitas     : 71.43%
+   - Spesifisitas     : 30.77%
+   - Presisi          : 35.71%
+   - F1-Score         : 47.62%
+
+2. PARAMETER UJI HIPOTESIS WILCOXON:
+   - Taraf Signifikansi   : alpha = 0.05
+   - Wilcoxon Statistic W : 54.00
+   - Z-Score Approximasi  : NaN
+   - p-value              : 0.0654
+
+3. KESIMPULAN AKADEMIK & MEDIS:
+   - Keputusan Uji : H0 DITERIMA: Tidak ada perbedaan signifikan antara MyoWare dan TOFscan.
+   - Evaluasi      : Pada threshold 0.54, ambang batas menjadi lebih sensitif,
+                     namun rentan mendeteksi noise lantai sebagai kontraksi (False Positive naik).

@@ -3,9 +3,16 @@
 
 % Konfigurasi
 Fs = 1000; % Sampling frequency
-raw_dir = 'C:\Users\FILKOM\Downloads\utama\Data_baru';
-out_base_dir = 'C:\Users\FILKOM\Downloads\utama\preprocessing\versi_B\matlab\output';
-out_data_dir = fullfile(out_base_dir, 'data');
+
+% Penentuan path direktori otomatis (dengan fallback path absolut D:\FILE SKRIPSI CINTA\inut\gacor_skrip)
+script_dir = fileparts(mfilename('fullpath'));
+if isempty(script_dir)
+    script_dir = 'D:\FILE SKRIPSI CINTA\inut\gacor_skrip\preprocessing';
+end
+project_dir   = fileparts(script_dir);
+raw_dir       = fullfile(project_dir, 'Data_baru');
+out_base_dir  = fullfile(script_dir, 'versi_B', 'matlab', 'output');
+out_data_dir  = fullfile(out_base_dir, 'data');
 out_plots_dir = fullfile(out_base_dir, 'plots');
 
 % Buat folder output

@@ -149,7 +149,11 @@ classdef EMGv3 < matlab.apps.AppBase
                 Class       = allLabels;
                 app.CSVData = table(WaktuNyata, ElapsedTime, Raw, Filtered, RMS, RMSNorm, Class);
 
-                folder = "C:\Users\FILKOM\Downloads\utama\Data_CSV";
+                base_dir = fileparts(fileparts(mfilename('fullpath')));
+                if isempty(base_dir)
+                    base_dir = 'D:\FILE SKRIPSI CINTA\inut\gacor_skrip';
+                end
+                folder = fullfile(base_dir, 'Data_CSV');
                 if ~exist(folder, 'dir'); mkdir(folder); end
                 fname = fullfile(folder, ['Hasil' datestr(now,'yyyymmdd_HHMMSS') '.csv']);
                 app.CSVFileName = fname;

@@ -63,6 +63,7 @@ for i = 1:length(csv_files)
     for k = 1:length(skip_keywords)
         if contains(fname_up, skip_keywords{k})
             skip_flag = true;
+            fprintf('  [SKIP FILE CADANGAN] %s dilewati (karena file backup/latihan, bukan 20 sampel utama skripsi).\n', fname);
             break;
         end
     end
@@ -91,7 +92,16 @@ for i = 1:length(csv_files)
     [~, parent_folder] = fileparts(csv_files(i).folder);
     
     % ---- Windowing: Ekstraksi RMS, MNF, MDF ----
-    n_windows = floor((length(sig) - win_samples) / step_samples) + 1;
+    % Catatan durasi data: jika sinyal pendek (< 3000 sampel, misal P13_ANESTESI durasi 2.2 detik),
+    % gunakan overlap 75% (cur_step = 250 sampel) agar menghasilkan >= 5 window waktu valid
+    % sehingga seluruh 20 sampel dari 4 pasien (5 sampel per pasien) dapat dianalisis lengkap.
+    if length(sig) < 3000
+        cur_step = round(win_samples * 0.25); % 250 sampel (75% overlap)
+    else
+        cur_step = step_samples;              % 500 sampel (50% overlap standar)
+    end
+    
+    n_windows = floor((length(sig) - win_samples) / cur_step) + 1;
     time_w = zeros(n_windows, 1);
     rms_w  = zeros(n_windows, 1);
     mnf_w  = zeros(n_windows, 1);
@@ -104,7 +114,7 @@ for i = 1:length(csv_files)
     h_win = hamming(win_samples);
     
     for w = 1:n_windows
-        idx_start = (w-1)*step_samples + 1;
+        idx_start = (w-1)*cur_step + 1;
         idx_end   = idx_start + win_samples - 1;
         w_data    = sig(idx_start:idx_end);
         
@@ -151,6 +161,7 @@ for i = 1:length(csv_files)
     mdf_v = mdf_w(valid_idx);
     
     if length(t_v) < 5
+        fprintf('  [SKIP] Jumlah window valid < 5: %s\n', fname);
         continue;
     end
     

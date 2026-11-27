@@ -1,0 +1,21 @@
+Rekaman,TOF_Rasio_Pct,Twitch,Status_TOF,Label_TOF,RMS_Mean,RMS_Max,Acuan_Pasien,Threshold,Window_Kontraksi,Total_Window,Indeks_MyoWare_BA,Label_MyoWare,Hasil
+P10_ANESTESI,60,4/4,Baseline,Kontraksi,5.787,7.194,10.0,6.5,20,720,0.719,Kontraksi,Cocok
+P10_DATA1,0,0/4,Deep Block,Relaksasi,5.126,6.479,10.0,6.5,0,1084,0.648,Relaksasi,Cocok
+P10_DATA2,0,0/4,Deep Block,Relaksasi,4.864,6.009,10.0,6.5,0,461,0.601,Relaksasi,Cocok
+P10_DATA3,0,0/4,Deep Block,Relaksasi,4.553,5.292,10.0,6.5,0,57,0.529,Relaksasi,Cocok
+P10_DATA4,0,2/4,Moderate Block,Relaksasi,4.75,5.895,10.0,6.5,0,272,0.589,Relaksasi,Cocok
+P11_ANESTESI,95,4/4,Baseline,Kontraksi,5.815,7.429,74.447,48.39,0,901,0.1,Relaksasi,Beda
+P11_DATA1,0,0/4,Deep Block,Relaksasi,5.326,6.839,74.447,48.39,0,358,0.092,Relaksasi,Cocok
+P11_DATA2,0,0/4,Deep Block,Relaksasi,5.132,11.431,74.447,48.39,0,638,0.154,Relaksasi,Cocok
+P11_DATA3,0,0/4,Deep Block,Relaksasi,19.571,74.447,74.447,48.39,34,191,1.0,Kontraksi,Beda
+P11_DATA4,0,0/4,Deep Block,Relaksasi,9.162,12.5,74.447,48.39,0,1234,0.168,Relaksasi,Cocok
+P12_ANESTESI,80,4/4,Baseline,Kontraksi,6.116,190.652,12.418,8.072,7,1833,1,Kontraksi,Cocok
+P12_DATA1,0,0/4,Deep Block,Relaksasi,5.467,6.765,12.418,8.072,0,562,0.545,Relaksasi,Cocok
+P12_DATA2,0,1/4,Deep Block,Relaksasi,5.98,7.806,12.418,8.072,0,406,0.629,Relaksasi,Cocok
+P12_DATA3,0,2/4,Moderate Block,Relaksasi,4.994,6.665,12.418,8.072,0,1076,0.537,Relaksasi,Cocok
+P12_DATA4,37,4/4,Partial Recovery,Kontraksi,5.091,6.584,12.418,8.072,0,1112,0.53,Relaksasi,Beda
+P13_ANESTESI,0,0/4,Deep Block,Relaksasi,4.592,5.123,65.385,42.501,0,21,0.078,Relaksasi,Cocok
+P13_DATA1,51,4/4,Partial Recovery,Kontraksi,5.009,170.052,65.385,42.501,2,2003,1,Kontraksi,Cocok
+P13_DATA2,36,4/4,Partial Recovery,Kontraksi,4.118,5.48,65.385,42.501,0,3561,0.084,Relaksasi,Beda
+P13_DATA3,27,4/4,Partial Recovery,Kontraksi,4.412,193.104,65.385,42.501,1,2131,1,Kontraksi,Cocok
+P13_DATA4,0,1/4,Deep Block,Relaksasi,4.837,192.958,65.385,42.501,9,1638,1,Kontraksi,Beda

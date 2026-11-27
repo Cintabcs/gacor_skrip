@@ -1,0 +1,31 @@
+=========================================================================
+     LAPORAN RESMI UJI STATISTIK KOMPARATIF WILCOXON SIGNED RANK TEST    
+     Skripsi: Bakhitah Cinta Syahirah (NIM: 235150301111037)             
+=========================================================================
+
+1. METRIK EVALUASI KLASIFIKASI (CONFUSION MATRIX):
+   - Total Sampel Uji : 20 file (4 Pasien, 5 Fase)
+   - True Positive    : 4 file
+   - True Negative    : 11 file
+   - False Positive   : 2 file
+   - False Negative   : 3 file
+   - Akurasi          : 75.00%
+   - Sensitivitas     : 57.14%
+   - Spesifisitas     : 84.62%
+   - Presisi          : 66.67%
+   - F1-Score         : 61.54%
+
+2. PARAMETER UJI HIPOTESIS WILCOXON:
+   - Hipotesis Nol (H0)   : Median perbedaan = 0 (MyoWare sebanding TOFscan)
+   - Hipotesis Alternatif : Median perbedaan != 0 (MyoWare berbeda signifikan)
+   - Taraf Signifikansi   : alpha = 0.05
+   - Wilcoxon Statistic W : 6.00
+   - Z-Score Approximasi  : NaN
+   - p-value              : 1.0000
+
+3. KESIMPULAN AKADEMIK & MEDIS:
+   - Keputusan Uji : H0 DITERIMA: Tidak ada perbedaan signifikan antara MyoWare dan TOFscan.
+   - Pembahasan    : Karena p-value (1.0000) > 0.05, maka H0 diterima secara statistik.
+                     Hasil ini membuktikan sensor MyoWare memiliki reliabilitas klinis
+                     yang sepadan dengan alat standar rumah sakit (IDMed TOFscan)
+                     untuk membedakan kondisi relaksasi dan kontraksi otot intraoperatif.

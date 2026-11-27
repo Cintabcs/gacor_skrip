@@ -1,0 +1,11 @@
+Parameter_Metrik,Nilai,Satuan
+Akurasi (Accuracy),75,Persen (%)
+Sensitivitas (Sensitivity / Recall),57.1428571428571,Persen (%)
+Spesifisitas (Specificity),84.6153846153846,Persen (%)
+Presisi (Precision),66.6666666666667,Persen (%)
+F1-Score,61.5384615384615,Persen (%)
+True Positive (TP),4,File / Sesi
+True Negative (TN),11,File / Sesi
+False Positive (FP),2,File / Sesi
+False Negative (FN),3,File / Sesi
+Total Sampel Uji,20,File / Sesi

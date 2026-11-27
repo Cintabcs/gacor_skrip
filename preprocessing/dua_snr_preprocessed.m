@@ -32,15 +32,23 @@
 clear; clc;
 
 Fs          = 1000;
-data_dir    = 'C:\Users\FILKOM\Downloads\utama\Data_baru';
-out_snr_dir = 'C:\Users\FILKOM\Downloads\utama\preprocessing\versi_B\matlab\output\snr';
+
+% Penentuan path direktori otomatis (dengan fallback path absolut D:\FILE SKRIPSI CINTA\inut\gacor_skrip)
+script_dir = fileparts(mfilename('fullpath'));
+if isempty(script_dir)
+    script_dir = 'D:\FILE SKRIPSI CINTA\inut\gacor_skrip\preprocessing';
+end
+project_dir = fileparts(script_dir);
+
+data_dir    = fullfile(project_dir, 'Data_baru');
+out_snr_dir = fullfile(script_dir, 'versi_B', 'matlab', 'output', 'snr');
 out_plt_dir = fullfile(out_snr_dir, 'plots');
 
 if ~exist(out_snr_dir, 'dir'); mkdir(out_snr_dir); end
 if ~exist(out_plt_dir, 'dir'); mkdir(out_plt_dir); end
 
 % ---- Keyword yang di-skip (bukan data pengukuran utama) ----
-skip_keywords = {'BACKUP','SEMPET','ANESTESI','LATIHAN','TEST','COBA'};
+skip_keywords = {'BACKUP','SEMPET','LATIHAN','TEST','COBA'};
 
 % ---- Cari semua file CSV di Data_baru ----
 csv_files = dir(fullfile(data_dir, '**', '*.csv'));
@@ -59,7 +67,7 @@ for i = 1:length(csv_files)
     fpath = fullfile(csv_files(i).folder, fname);
     fprintf('  [%d] %s\n', i, fname);
 
-    % Skip file latihan / backup / anestesi
+    % Skip file latihan / backup / test
     fname_up  = upper(fname);
     skip_flag = false;
     for k = 1:length(skip_keywords)
@@ -71,9 +79,9 @@ for i = 1:length(csv_files)
     end
     if skip_flag; continue; end
 
-    % Hanya proses file yang ada "_DATA" di namanya
-    if ~contains(fname_up, '_DATA')
-        fprintf('      -> Skip: bukan file data utama\n');
+    % Proses seluruh 5 data pengukuran per pasien (ANESTESI, DATA1, DATA2, DATA3, DATA4)
+    if ~contains(fname_up, '_HASIL')
+        fprintf('      -> Skip: bukan file hasil pengukuran utama (_HASIL)\n');
         continue;
     end
 
