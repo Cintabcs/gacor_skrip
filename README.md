@@ -209,14 +209,19 @@ Plot Bland-Altman diimplementasikan secara murni dengan MATLAB (`bland_altman.m`
   1. **Indeks MyoWare:** $\min\left(\frac{RMS_{\text{maks}}}{RMS_{\text{acuan}}}, 1.0\right)$ (skala proporsi 0.0 – 1.0, dinormalisasi terhadap acuan puncak kontraksi pasien $MVC_{\text{ref}}$ bertaraf tegangan sensor mV).
   2. **Rasio TOFscan:** $\frac{\text{Rasio TOF (\%)}}{100}$ (skala proporsi 0.0 – 1.0, dari monitor standar IDMed TOFscan).
 - **Sumbu Plot:**
-  - Sumbu X: Rata-rata dua pengukuran = $\frac{\text{Indeks MyoWare} + \text{Rasio TOF}}{2}$.
-  - Sumbu Y: Selisih dua pengukuran = $\text{Indeks MyoWare} - \text{Rasio TOF}$.
+  - Sumbu X: Rata-rata dua pengukuran = $\frac{\text{Indeks MyoWare} + \text{Rasio TOF}}{2}$ (tanpa satuan).
+  - Sumbu Y: Selisih dua pengukuran = $\text{Indeks MyoWare} - \text{Rasio TOF}$ (tanpa satuan).
 - **Hasil Parameter Statistik:**
-  - **Bias ($\bar{d}$ / Rata-rata Selisih):** **+0.357** (+0.3571)
-  - **Simpangan Baku ($s$ / Sample SD, ddof = 1):** **0.433** (0.4326)
-  - **Batas Kesesuaian Atas (LoA Hi, $+1.96\text{ SD}$):** **+1.205** (+1.2051)
-  - **Batas Kesesuaian Bawah (LoA Lo, $-1.96\text{ SD}$):** **-0.491** (-0.4908)
-  - **Titik di Luar Batas Kesesuaian:** Tepat **1 rekaman (5.0%)**, yaitu `P11_ANESTESI` (selisih = $-0.8502$, berada di bawah batas bawah $-0.491$ akibat distorsi nilai acuan Pasien 11 yang terangkat derau kabel di P11_DATA3).
+  - **Bias ($\bar{d}$ / Rata-rata Selisih):** **+0,357** (+0.3571)
+  - **Simpangan Baku ($s$ / Sample SD, ddof = 1):** **0,433** (0.4326)
+  - **Batas Kesesuaian Atas (LoA Hi, $+1.96\text{ SD}$):** **+1,205** (+1.2051)
+  - **Batas Kesesuaian Bawah (LoA Lo, $-1.96\text{ SD}$):** **−0,491** (-0.4908)
+  - **Titik di Luar Batas Kesesuaian:** Tepat **1 rekaman (5.0%)**, yaitu `P11_ANESTESI` (selisih = $-0.8502$, berada di bawah batas bawah $-0,491$).
+  - **Anotasi Titik Terpilih:** Nama rekaman hanya ditampilkan pada titik penting (outlier `P11_ANESTESI` dan 4 rekaman dengan hasil klasifikasi berbeda: `P11_DATA3`, `P12_DATA4`, `P13_DATA2`, `P13_DATA4`) dengan posisi label yang tidak saling bertumpuk. Sebanyak 15 titik lain yang klasifikasinya sesuai dibiarkan bersih tanpa label.
+- **Format Tampilan Visual Sesuai Revisi:**
+  - Seluruh angka pada sumbu dan label menggunakan format koma desimal (`0,357`, `−0,491`, `1,205`).
+  - Judul di dalam gambar ditiadakan agar dapat diberi *caption* langsung pada naskah skripsi.
+  - Sumbu plot dilengkapi label keterangan `(tanpa satuan)`.
 - **Berkas Hasil:** Tersimpan sebagai `hasil/bland_altman.png` (300 DPI) dan `hasil/bland_altman.csv`.
 
 ---

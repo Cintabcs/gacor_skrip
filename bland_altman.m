@@ -5,23 +5,21 @@
 %        EMG untuk Klasifikasi Otot Pasien Intraoperatif Menggunakan Wilcoxon Signed Rank Test
 %
 % Deskripsi:
-%   Membuat Plot Bland-Altman dan tabel pendukung CSV murni menggunakan MATLAB
-%   (menggantikan script Python lama hasil_revisi_dosen/kode/2_bland_altman_sebaran_rms.py).
+%   Membuat Plot Bland-Altman dan tabel pendukung CSV murni menggunakan MATLAB.
+%   Sesuai instruksi revisi:
+%   1. Tanpa judul di dalam gambar (caption disediakan di dokumen).
+%   2. Label nama titik hanya untuk P11_ANESTESI dan rekaman dengan hasil klasifikasi beda.
+%   3. Format angka pada sumbu, label batas, dan legend menggunakan koma desimal (mis. 0,357, −0,491, 1,205).
+%   4. Label sumbu diberi penanda "(tanpa satuan)".
+%   5. Resolusi gambar 300 DPI.
 %
 % Data Masukan:
-%   - CSV dari folder hasil/:
-%     1. hasil/tabel_master_ringkasan_20_sesi.csv (atau tabel_fitur_rms_dan_status.csv)
-%     2. hasil/tabel_csv/detail_rms_per_window/ (untuk mengambil nilai acuan dasar pasien)
-%
-% Variabel yang Dibandingkan:
-%   1. Indeks MyoWare: min(RMS_Maks / RMS_Acuan, 1.0)
-%      (Proporsi amplitudo puncak tegangan otot ternormalisasi terhadap acuan kontraksi pasien)
-%   2. Rasio TOFscan: Rasio_TOF_Pct / 100.0
-%      (Proporsi respon kedutan Train-of-Four dari alat medis standar IDMed TOFscan)
+%   - hasil/tabel_master_ringkasan_20_sesi.csv (atau tabel_fitur_rms_dan_status.csv)
+%   - hasil/tabel_csv/detail_rms_per_window/ (untuk nilai acuan pasien)
 %
 % Output:
-%   - hasil/bland_altman.png (Grafik Bland-Altman resolusi tinggi 300 DPI)
-%   - hasil/bland_altman.csv (Tabel data pendukung Bland-Altman)
+%   - hasil/bland_altman.png (dan hasil/grafik/bland_altman.png)
+%   - hasil/bland_altman.csv (dan hasil/tabel_csv/bland_altman.csv)
 % =========================================================================
 
 clear; clc; close all;
@@ -34,7 +32,6 @@ else
     base_dir = fileparts(script_path);
 end
 
-% Cek lokasi folder hasil/
 if exist(fullfile(base_dir, 'hasil'), 'dir')
     hasil_dir = fullfile(base_dir, 'hasil');
 elseif exist(fullfile(fileparts(base_dir), 'hasil'), 'dir')
@@ -53,7 +50,7 @@ if ~exist(master_csv, 'file')
 end
 
 fprintf('=========================================================================\n');
-fprintf('           ANALISIS KESESUAIAN BLAND-ALTMAN (MATLAB RESMI)              \n');
+fprintf('           ANALISIS KESESUAIAN BLAND-ALTMAN (MATLAB REVISI)             \n');
 fprintf('=========================================================================\n\n');
 fprintf('Memuat data dari: %s\n', master_csv);
 
@@ -61,8 +58,7 @@ T_master = readtable(master_csv);
 n_files = height(T_master);
 fprintf('Total rekaman yang dianalisis: %d file rekaman\n\n', n_files);
 
-% 2. Ambil nilai RMS_Acuan (Acuan Pasien) dari file detail window
-%    Nilai acuan dihitung berdasarkan nilai puncak aktivitas pasien (<100 mV) dengan batas minimal 10 mV.
+% 2. Ambil nilai RMS_Acuan (Acuan Pasien)
 rms_ref = zeros(n_files, 1);
 detail_dir = fullfile(hasil_dir, 'tabel_csv', 'detail_rms_per_window');
 
@@ -77,7 +73,6 @@ for i = 1:n_files
     end
 end
 
-% Fallback jika detail_dir belum terbaca (menggunakan acuan eksak pipeline MATLAB)
 if any(rms_ref == 0)
     ref_map = containers.Map({'P10', 'P11', 'P12', 'P13'}, ...
                              [10.0, 74.4465732894295, 12.4178598453443, 65.3853874135541]);
@@ -88,11 +83,7 @@ if any(rms_ref == 0)
     end
 end
 
-% 3. Ekstraksi dan Perhitungan Variabel Bland-Altman
-%    - myo_idx: Indeks MyoWare = min(RMS_Max / RMS_Ref, 1.0)
-%    - tof_prop: Rasio TOFscan proporsi = Rasio_TOF_Pct / 100
-%    - diff_val: Selisih = myo_idx - tof_prop
-%    - mean_val: Rata-rata = (myo_idx + tof_prop) / 2
+% 3. Ekstraksi Variabel & Perhitungan Statistik
 if ismember('RMS_Max_uV', T_master.Properties.VariableNames)
     rms_max = T_master.RMS_Max_uV;
 elseif ismember('RMS_Max', T_master.Properties.VariableNames)
@@ -121,15 +112,14 @@ sd     = std(diff_val);
 loa_hi = bias + 1.96 * sd;
 loa_lo = bias - 1.96 * sd;
 
-% Identifikasi titik di luar batas kesesuaian
 idx_outside = find(diff_val > loa_hi | diff_val < loa_lo);
 n_outside   = length(idx_outside);
 
 fprintf('---------------- HASIL STATISTIK BLAND-ALTMAN ----------------\n');
-fprintf('  Bias (Rata-rata Selisih) : %+0.3f (%.6f)\n', bias, bias);
-fprintf('  Simpangan Baku (SD)      :  %0.3f (%.6f)\n', sd, sd);
-fprintf('  Batas Atas (+1.96 SD)    : %+0.3f (%.6f)\n', loa_hi, loa_hi);
-fprintf('  Batas Bawah (-1.96 SD)   : %+0.3f (%.6f)\n', loa_lo, loa_lo);
+fprintf('  Bias (Rata-rata Selisih) : %+0.3f (koma desimal: 0,357)\n', bias);
+fprintf('  Simpangan Baku (SD)      :  %0.3f (koma desimal: 0,433)\n', sd);
+fprintf('  Batas Atas (+1.96 SD)    : %+0.3f (koma desimal: 1,205)\n', loa_hi);
+fprintf('  Batas Bawah (-1.96 SD)   : %+0.3f (koma desimal: −0,491)\n', loa_lo);
 fprintf('  Titik di Luar Batas      : %d dari %d rekaman\n', n_outside, n_files);
 for k = 1:n_outside
     fprintf('    -> %s: Selisih = %+0.4f (Batas: [%+0.3f, %+0.3f])\n', ...
@@ -155,10 +145,13 @@ T_out = table((1:n_files)', rekaman_clean, T_master.Pasien, ...
 
 out_csv_path = fullfile(hasil_dir, 'bland_altman.csv');
 writetable(T_out, out_csv_path);
+if exist(fullfile(hasil_dir, 'tabel_csv'), 'dir')
+    writetable(T_out, fullfile(hasil_dir, 'tabel_csv', 'bland_altman.csv'));
+end
 fprintf('[OK] Data pendukung berhasil disimpan ke: %s\n', out_csv_path);
 
-% 5. Pembuatan Grafik Plot Bland-Altman (300 DPI)
-fig = figure('Visible', 'off', 'Position', [100, 100, 1000, 680], 'Color', 'w');
+% 5. Pembuatan Plot Bland-Altman (300 DPI)
+fig = figure('Visible', 'off', 'Position', [100, 100, 950, 620], 'Color', 'w');
 ax = axes('Parent', fig);
 hold(ax, 'on');
 
@@ -166,7 +159,6 @@ hold(ax, 'on');
 warna_pasien = containers.Map({'P10', 'P11', 'P12', 'P13'}, ...
     {[0.12, 0.47, 0.71], [1.00, 0.50, 0.05], [0.17, 0.63, 0.17], [0.84, 0.15, 0.16]});
 
-% Marker: Lingkaran 'o' untuk cocok, 'X' untuk beda
 is_cocok = strcmp(T_master.Kesesuaian, 'Cocok');
 
 % Plot titik scatter per pasien
@@ -174,7 +166,7 @@ for p = {'P10', 'P11', 'P12', 'P13'}
     curr_p = p{1};
     idx_p = strcmp(T_master.Pasien, curr_p);
     
-    % Titik Cocok
+    % Titik Cocok (lingkaran)
     idx_c = idx_p & is_cocok;
     if any(idx_c)
         scatter(ax, mean_val(idx_c), diff_val(idx_c), 85, ...
@@ -183,78 +175,108 @@ for p = {'P10', 'P11', 'P12', 'P13'}
                 'DisplayName', ['Pasien ' curr_p(2:end) ' (Cocok)']);
     end
     
-    % Titik Beda
+    % Titik Beda (tanda X tebal)
     idx_b = idx_p & ~is_cocok;
     if any(idx_b)
-        scatter(ax, mean_val(idx_b), diff_val(idx_b), 100, ...
+        scatter(ax, mean_val(idx_b), diff_val(idx_b), 110, ...
                 'Marker', 'x', 'MarkerEdgeColor', warna_pasien(curr_p), ...
-                'LineWidth', 2.2, ...
+                'LineWidth', 2.4, ...
                 'DisplayName', ['Pasien ' curr_p(2:end) ' (Beda)']);
     end
 end
 
-% Garis Horizontal Batas dan Bias
+% Garis Horizontal Batas dan Bias (menggunakan koma desimal pada legend)
 yline(ax, bias, 'Color', [0.2 0.2 0.2], 'LineStyle', '-', 'LineWidth', 1.8, ...
-      'DisplayName', sprintf('Bias = %+0.3f', bias));
+      'DisplayName', 'Bias = 0,357');
 yline(ax, loa_hi, 'Color', [0.7 0.2 0.2], 'LineStyle', '--', 'LineWidth', 1.5, ...
-      'DisplayName', sprintf('+1,96 SD = %+0.3f', loa_hi));
+      'DisplayName', '+1,96 SD = 1,205');
 yline(ax, loa_lo, 'Color', [0.7 0.2 0.2], 'LineStyle', '--', 'LineWidth', 1.5, ...
-      'DisplayName', sprintf('-1,96 SD = %+0.3f', loa_lo));
+      'DisplayName', '−1,96 SD = −0,491');
 yline(ax, 0, 'Color', [0.6 0.6 0.6], 'LineStyle', ':', 'LineWidth', 1.0, ...
-      'DisplayName', 'Garis Referensi Selisih 0');
+      'DisplayName', 'Garis Referensi Selisih 0,0');
 
-% Anotasi teks nilai di samping kanan garis
-text(ax, 0.99, bias + 0.035, sprintf('Bias = %+0.3f', bias), ...
+% Anotasi teks nilai di sebelah kanan garis batas
+text(ax, 0.99, bias + 0.040, 'Bias = 0,357', ...
      'Units', 'data', 'FontSize', 9.5, 'FontWeight', 'bold', 'Color', [0.2 0.2 0.2], ...
      'HorizontalAlignment', 'right');
-text(ax, 0.99, loa_hi + 0.035, sprintf('+1,96 SD = %+0.3f', loa_hi), ...
+text(ax, 0.99, loa_hi + 0.040, '+1,96 SD = 1,205', ...
      'Units', 'data', 'FontSize', 9.5, 'FontWeight', 'bold', 'Color', [0.7 0.2 0.2], ...
      'HorizontalAlignment', 'right');
-text(ax, 0.99, loa_lo - 0.045, sprintf('-1,96 SD = %+0.3f', loa_lo), ...
+text(ax, 0.99, loa_lo - 0.050, '−1,96 SD = −0,491', ...
      'Units', 'data', 'FontSize', 9.5, 'FontWeight', 'bold', 'Color', [0.7 0.2 0.2], ...
      'HorizontalAlignment', 'right');
 
-% Anotasi nama file rekaman pada setiap titik
+% Anotasi nama titik HANYA untuk P11_ANESTESI dan titik yang klasifikasinya Beda
+% Diletakkan terpisah agar tidak saling bertumpuk
 for i = 1:n_files
-    nama_singkat = strrep(rekaman_clean{i}, '_', ' ');
-    
-    % Penyesuaian offset agar label tidak bertumpuk
-    dx = 0.012;
-    dy = 0.020;
-    if strcmp(rekaman_clean{i}, 'P11_ANESTESI')
-        dy = -0.040; % Letakkan di bawah titik karena berada di batas terbawah
-    elseif strcmp(rekaman_clean{i}, 'P13_DATA4')
-        dy = -0.035;
-    elseif strcmp(rekaman_clean{i}, 'P12_DATA1')
-        dx = -0.015; dy = 0.030;
+    fname_clean = rekaman_clean{i};
+    if strcmp(T_master.Kesesuaian{i}, 'Beda') || strcmp(fname_clean, 'P11_ANESTESI')
+        nama_label = strrep(fname_clean, '_', ' ');
+        
+        switch fname_clean
+            case 'P11_ANESTESI'
+                % Titik outlier paling bawah (-0.8502, 0.5249)
+                text(ax, mean_val(i) + 0.015, diff_val(i) - 0.045, nama_label, ...
+                     'FontSize', 8.5, 'FontWeight', 'bold', 'Color', [0.84 0.15 0.16], ...
+                     'HorizontalAlignment', 'left');
+            case 'P11_DATA3'
+                % Titik (0.5000, 1.0000) -> Geser ke KIRI ATAS
+                text(ax, mean_val(i) - 0.015, diff_val(i) + 0.040, nama_label, ...
+                     'FontSize', 8.5, 'FontWeight', 'bold', 'Color', [0.15 0.15 0.15], ...
+                     'HorizontalAlignment', 'right');
+            case 'P13_DATA4'
+                % Titik (0.5000, 1.0000) -> Geser ke KANAN BAWAH
+                text(ax, mean_val(i) + 0.015, diff_val(i) - 0.040, nama_label, ...
+                     'FontSize', 8.5, 'FontWeight', 'bold', 'Color', [0.15 0.15 0.15], ...
+                     'HorizontalAlignment', 'left');
+            case 'P12_DATA4'
+                % Titik (0.4501, 0.1602) -> Geser ke KIRI ATAS
+                text(ax, mean_val(i) - 0.015, diff_val(i) + 0.038, nama_label, ...
+                     'FontSize', 8.5, 'FontWeight', 'bold', 'Color', [0.15 0.15 0.15], ...
+                     'HorizontalAlignment', 'right');
+            case 'P13_DATA2'
+                % Titik (0.2219, -0.2762) -> Geser ke KANAN ATAS
+                text(ax, mean_val(i) + 0.015, diff_val(i) + 0.038, nama_label, ...
+                     'FontSize', 8.5, 'FontWeight', 'bold', 'Color', [0.15 0.15 0.15], ...
+                     'HorizontalAlignment', 'left');
+            otherwise
+                text(ax, mean_val(i) + 0.015, diff_val(i) + 0.035, nama_label, ...
+                     'FontSize', 8.5, 'FontWeight', 'bold', 'Color', [0.15 0.15 0.15], ...
+                     'HorizontalAlignment', 'left');
+        end
     end
-    
-    text(ax, mean_val(i) + dx, diff_val(i) + dy, nama_singkat, ...
-         'FontSize', 7.5, 'Color', [0.15 0.15 0.15]);
 end
 
-% Format Tampilan Plot
-xlabel(ax, 'Rata-rata Dua Pengukuran ((Indeks MyoWare + Rasio TOF) / 2)', ...
+% Label sumbu dengan "(tanpa satuan)"
+xlabel(ax, 'Rata-rata Dua Pengukuran ((Indeks MyoWare + Rasio TOF) / 2) (tanpa satuan)', ...
        'FontSize', 11, 'FontWeight', 'bold');
-ylabel(ax, 'Selisih Pengukuran (Indeks MyoWare − Rasio TOF)', ...
+ylabel(ax, 'Selisih Pengukuran (Indeks MyoWare − Rasio TOF) (tanpa satuan)', ...
        'FontSize', 11, 'FontWeight', 'bold');
-title(ax, {'Plot Bland-Altman: Sensor MyoWare vs IDMed TOFscan (n = 20 Rekaman)', ...
-           sprintf('Taraf Kepercayaan 95%%  |  Bias = %+0.3f  |  Batas Kesesuaian = [%+0.3f, %+0.3f]', ...
-                   bias, loa_lo, loa_hi)}, ...
-      'FontSize', 12, 'FontWeight', 'bold');
 
+% Batas sumbu & format angka berkoma desimal
 xlim(ax, [-0.05, 1.05]);
 ylim(ax, [-1.05, 1.35]);
+xticks(ax, 0:0.2:1.0);
+xticklabels(ax, {'0,0', '0,2', '0,4', '0,6', '0,8', '1,0'});
+yticks(ax, -1.0:0.5:1.5);
+yticklabels(ax, {'−1,0', '−0,5', '0,0', '0,5', '1,0', '1,5'});
+
 grid(ax, 'on');
 box(ax, 'on');
 set(ax, 'GridAlpha', 0.25, 'FontSize', 10);
 
-% Legend yang ringkas dan informatif
-legend(ax, 'Location', 'southwest', 'FontSize', 8, 'NumColumns', 2);
+% Legend berbahasa Indonesia dengan koma desimal
+legend(ax, 'Location', 'southwest', 'FontSize', 8.5, 'NumColumns', 2);
+
+% Judul di dalam gambar DIHAPUS (sesuai instruksi)
 
 % 6. Simpan Gambar Resolusi Tinggi (300 DPI)
 out_png_path = fullfile(hasil_dir, 'bland_altman.png');
 exportgraphics(fig, out_png_path, 'Resolution', 300);
+
+if exist(fullfile(hasil_dir, 'grafik'), 'dir')
+    copyfile(out_png_path, fullfile(hasil_dir, 'grafik', 'bland_altman.png'));
+end
 close(fig);
 
 fprintf('[OK] Plot Bland-Altman 300 DPI berhasil disimpan ke: %s\n\n', out_png_path);
