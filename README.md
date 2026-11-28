@@ -75,25 +75,15 @@ empat_korelasi_wilcoxon
 
 % Tahap 6: Ekspor dan Penataan Seluruh Output ke Folder hasil/
 export_hasil_lengkap
+
+% Tahap 7: Analisis Kesesuaian Bland-Altman (Murni MATLAB, Resolusi 300 DPI)
+% Dapat dijalankan langsung dari root workspace atau dari folder preprocessing:
+bland_altman
+% atau:
+% cd('preprocessing'); lima_bland_altman;
 ```
 
-### 2. Urutan Script Analisis Lanjutan & Dokumen (Python)
-
-Jika ingin menjalankan analisis Bland-Altman dan pembuatan dokumen revisi dosen:
-
-```bash
-# Analisis Bland-Altman dan Sebaran RMS
-cd hasil_revisi_dosen/kode
-python 1_hitung_rms_klasifikasi.py
-python 2_bland_altman_sebaran_rms.py
-python 3_susun_dokumen.py
-
-# Pembuatan Dokumen Laporan Skripsi Resmi (Word & PDF) di Root
-cd ../..
-python generate_laporan_skripsi_word.py
-python generate_laporan_skripsi_pdf.py
-python create_clean_dosen_package.py
-```
+> **Catatan Penggunaan MATLAB:** Sesuai arahan revisi skripsi, seluruh proses komputasi dan visualisasi (termasuk plot Bland-Altman) dijalankan **murni menggunakan MATLAB** tanpa modul/script Python. Script `bland_altman.m` membaca langsung data CSV dari folder `hasil/` dan menghasilkan grafik standar publikasi 300 DPI.
 
 ---
 
@@ -154,6 +144,7 @@ hasil/
 ├── tabel_korelasi_mdf_mnf_rms.csv              ← Ringkasan korelasi Spearman (RMS, MDF, MNF vs waktu)
 ├── tabel_master_ringkasan_20_sesi.csv          ← Tabel master gabungan seluruh parameter 20 rekaman
 ├── tabel_snr.csv                               ← Tabel nilai SNR (dB) dan durasi seluruh file
+├── bland_altman.csv                            ← Tabel data pendukung analisis Bland-Altman
 │
 ├── confusion_matrix.png                        ← Heatmap Confusion Matrix MyoWare vs IDMed TOFscan
 ├── grafik_komparasi_klasifikasi.png            ← Bar chart komparasi klasifikasi biner 20 rekaman
@@ -210,6 +201,23 @@ hasil/
 | **Korelasi Spearman MNF vs 0** | Median $r = +0.007$ | $0.5016$ | $0.05$ | Tidak Signifikan ($p \ge 0.05$) | Tidak ada pergeseran spektrum rata-rata |
 | **RMS-time vs MDF-time** | Uji Pasangan | $0.8228$ | $0.05$ | Tidak Signifikan ($p \ge 0.05$) | Konsistensi antar parameter waktu dan frekuensi |
 | **MDF-time vs MNF-time** | Uji Pasangan | $0.3547$ | $0.05$ | Tidak Signifikan ($p \ge 0.05$) | Konsistensi internal parameter domain frekuensi |
+
+### 4. Analisis Kesesuaian Bland-Altman (Murni MATLAB 300 DPI)
+
+Plot Bland-Altman diimplementasikan secara murni dengan MATLAB (`bland_altman.m` / `preprocessing/lima_bland_altman.m`) memuat data CSV dari folder `hasil/`:
+- **Dua Variabel yang Dibandingkan:**
+  1. **Indeks MyoWare:** $\min\left(\frac{RMS_{\text{maks}}}{RMS_{\text{acuan}}}, 1.0\right)$ (skala proporsi 0.0 – 1.0, dinormalisasi terhadap acuan puncak kontraksi pasien $MVC_{\text{ref}}$ bertaraf tegangan sensor mV).
+  2. **Rasio TOFscan:** $\frac{\text{Rasio TOF (\%)}}{100}$ (skala proporsi 0.0 – 1.0, dari monitor standar IDMed TOFscan).
+- **Sumbu Plot:**
+  - Sumbu X: Rata-rata dua pengukuran = $\frac{\text{Indeks MyoWare} + \text{Rasio TOF}}{2}$.
+  - Sumbu Y: Selisih dua pengukuran = $\text{Indeks MyoWare} - \text{Rasio TOF}$.
+- **Hasil Parameter Statistik:**
+  - **Bias ($\bar{d}$ / Rata-rata Selisih):** **+0.357** (+0.3571)
+  - **Simpangan Baku ($s$ / Sample SD, ddof = 1):** **0.433** (0.4326)
+  - **Batas Kesesuaian Atas (LoA Hi, $+1.96\text{ SD}$):** **+1.205** (+1.2051)
+  - **Batas Kesesuaian Bawah (LoA Lo, $-1.96\text{ SD}$):** **-0.491** (-0.4908)
+  - **Titik di Luar Batas Kesesuaian:** Tepat **1 rekaman (5.0%)**, yaitu `P11_ANESTESI` (selisih = $-0.8502$, berada di bawah batas bawah $-0.491$ akibat distorsi nilai acuan Pasien 11 yang terangkat derau kabel di P11_DATA3).
+- **Berkas Hasil:** Tersimpan sebagai `hasil/bland_altman.png` (300 DPI) dan `hasil/bland_altman.csv`.
 
 ---
 
