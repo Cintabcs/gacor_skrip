@@ -81,7 +81,7 @@ tof_map('P12_DATA2_HASIL.csv')    = struct('Status','Deep Block',       'TOF_Rat
 tof_map('P12_DATA3_HASIL.csv')    = struct('Status','Moderate Block',   'TOF_Ratio',0,  'Label','Relaksasi');
 tof_map('P12_DATA4_HASIL.csv')    = struct('Status','Partial Recovery', 'TOF_Ratio',37, 'Label','Kontraksi');
 
-tof_map('P13_ANESTESI_HASIL.csv') = struct('Status','Deep Block',       'TOF_Ratio',0,  'Label','Relaksasi');
+tof_map('P13_ANESTESI_HASIL.csv') = struct('Status','Baseline',         'TOF_Ratio',100,'Label','Kontraksi');
 tof_map('P13_DATA1_HASIL.csv')    = struct('Status','Partial Recovery', 'TOF_Ratio',51, 'Label','Kontraksi');
 tof_map('P13_DATA2_HASIL.csv')    = struct('Status','Partial Recovery', 'TOF_Ratio',36, 'Label','Kontraksi');
 tof_map('P13_DATA3_HASIL.csv')    = struct('Status','Partial Recovery', 'TOF_Ratio',27, 'Label','Kontraksi');

@@ -185,24 +185,36 @@ for p = {'P10', 'P11', 'P12', 'P13'}
     end
 end
 
+% Format teks batas dan bias dengan koma desimal dinamis
+str_bias   = sprintf('Bias = %+0.3f', bias);
+str_bias   = strrep(str_bias, '.', ',');
+str_loa_hi = sprintf('+1,96 SD = %+0.3f', loa_hi);
+str_loa_hi = strrep(str_loa_hi, '.', ',');
+if loa_lo < 0
+    str_loa_lo = sprintf('−1,96 SD = −%0.3f', abs(loa_lo));
+else
+    str_loa_lo = sprintf('−1,96 SD = %+0.3f', loa_lo);
+end
+str_loa_lo = strrep(str_loa_lo, '.', ',');
+
 % Garis Horizontal Batas dan Bias (menggunakan koma desimal pada legend)
 yline(ax, bias, 'Color', [0.2 0.2 0.2], 'LineStyle', '-', 'LineWidth', 1.8, ...
-      'DisplayName', 'Bias = 0,357');
+      'DisplayName', str_bias);
 yline(ax, loa_hi, 'Color', [0.7 0.2 0.2], 'LineStyle', '--', 'LineWidth', 1.5, ...
-      'DisplayName', '+1,96 SD = 1,205');
+      'DisplayName', str_loa_hi);
 yline(ax, loa_lo, 'Color', [0.7 0.2 0.2], 'LineStyle', '--', 'LineWidth', 1.5, ...
-      'DisplayName', '−1,96 SD = −0,491');
+      'DisplayName', str_loa_lo);
 yline(ax, 0, 'Color', [0.6 0.6 0.6], 'LineStyle', ':', 'LineWidth', 1.0, ...
       'DisplayName', 'Garis Referensi Selisih 0,0');
 
 % Anotasi teks nilai di sebelah kanan garis batas
-text(ax, 0.99, bias + 0.040, 'Bias = 0,357', ...
+text(ax, 0.99, bias + 0.040, str_bias, ...
      'Units', 'data', 'FontSize', 9.5, 'FontWeight', 'bold', 'Color', [0.2 0.2 0.2], ...
      'HorizontalAlignment', 'right');
-text(ax, 0.99, loa_hi + 0.040, '+1,96 SD = 1,205', ...
+text(ax, 0.99, loa_hi + 0.040, str_loa_hi, ...
      'Units', 'data', 'FontSize', 9.5, 'FontWeight', 'bold', 'Color', [0.7 0.2 0.2], ...
      'HorizontalAlignment', 'right');
-text(ax, 0.99, loa_lo - 0.050, '−1,96 SD = −0,491', ...
+text(ax, 0.99, loa_lo - 0.050, str_loa_lo, ...
      'Units', 'data', 'FontSize', 9.5, 'FontWeight', 'bold', 'Color', [0.7 0.2 0.2], ...
      'HorizontalAlignment', 'right');
 
@@ -276,6 +288,11 @@ exportgraphics(fig, out_png_path, 'Resolution', 300);
 
 if exist(fullfile(hasil_dir, 'grafik'), 'dir')
     copyfile(out_png_path, fullfile(hasil_dir, 'grafik', 'bland_altman.png'));
+end
+dl_dir = 'C:\Users\PRINCESS CINTA\Downloads';
+if exist(dl_dir, 'dir')
+    copyfile(out_png_path, fullfile(dl_dir, 'bland_altman.png'));
+    copyfile(fullfile(hasil_dir, 'bland_altman.csv'), fullfile(dl_dir, 'bland_altman.csv'));
 end
 close(fig);
 

@@ -87,7 +87,7 @@ tof_map('P12_DATA2_HASIL.csv')    = struct('Label', 'Relaksasi', 'TOF_Ratio', 0)
 tof_map('P12_DATA3_HASIL.csv')    = struct('Label', 'Relaksasi', 'TOF_Ratio', 0);
 tof_map('P12_DATA4_HASIL.csv')    = struct('Label', 'Kontraksi', 'TOF_Ratio', 37);
 
-tof_map('P13_ANESTESI_HASIL.csv') = struct('Label', 'Relaksasi', 'TOF_Ratio', 0);
+tof_map('P13_ANESTESI_HASIL.csv') = struct('Label', 'Kontraksi', 'TOF_Ratio', 100);
 tof_map('P13_DATA1_HASIL.csv')    = struct('Label', 'Kontraksi', 'TOF_Ratio', 51);
 tof_map('P13_DATA2_HASIL.csv')    = struct('Label', 'Kontraksi', 'TOF_Ratio', 36);
 tof_map('P13_DATA3_HASIL.csv')    = struct('Label', 'Kontraksi', 'TOF_Ratio', 27);

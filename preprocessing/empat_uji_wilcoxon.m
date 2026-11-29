@@ -164,6 +164,26 @@ T.Selisih     = myo_bin - tof_bin;
 out_detail_csv = fullfile(out_wilcoxon, 'tabel_komparasi_wilcoxon.csv');
 writetable(T, out_detail_csv);
 
+% Simpan tabel metrik_klasifikasi.csv dan wilcoxon_pasangan.csv
+T_metrik = table({'Akurasi'; 'Sensitivitas'; 'Spesifisitas'; 'Presisi'; 'F1_Score'; 'Wilcoxon_W'; 'Wilcoxon_Z'; 'Wilcoxon_p_value'}, ...
+                 [accuracy; sensitivity; specificity; precision; f1_score; w_stat; z_stat; p_val], ...
+                 'VariableNames', {'Metrik', 'Nilai'});
+
+writetable(T_metrik, fullfile(out_wilcoxon, 'metrik_klasifikasi.csv'));
+writetable(T, fullfile(out_wilcoxon, 'wilcoxon_pasangan.csv'));
+
+hasil_root = fullfile(fileparts(script_dir), 'hasil');
+if exist(hasil_root, 'dir')
+    writetable(T_metrik, fullfile(hasil_root, 'metrik_klasifikasi.csv'));
+    writetable(T, fullfile(hasil_root, 'wilcoxon_pasangan.csv'));
+    writetable(T, fullfile(hasil_root, 'tabel_komparasi_wilcoxon_klasifikasi.csv'));
+end
+dl_dir = 'C:\Users\PRINCESS CINTA\Downloads';
+if exist(dl_dir, 'dir')
+    writetable(T_metrik, fullfile(dl_dir, 'metrik_klasifikasi.csv'));
+    writetable(T, fullfile(dl_dir, 'wilcoxon_pasangan.csv'));
+end
+
 % Simpan ringkasan statistik ke TXT
 txt_report = fullfile(out_wilcoxon, 'laporan_uji_wilcoxon.txt');
 fid = fopen(txt_report, 'w');

@@ -1,0 +1,9 @@
+Metrik,Nilai
+Akurasi,0.8
+Sensitivitas,0.625
+Spesifisitas,0.916666666666667
+Presisi,0.833333333333333
+F1_Score,0.714285714285714
+Wilcoxon_W,2.5
+Wilcoxon_Z,NaN
+Wilcoxon_p_value,0.625

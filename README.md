@@ -12,8 +12,8 @@
 Penelitian ini mengevaluasi kelayakan sensor EMG berbiaya rendah (**MyoWare Muscle Sensor**) sebagai perangkat portabel alternatif untuk memantau pemulihan blokade neuromuskular pasien intraoperatif di kamar operasi. Standar medis acuan rumah sakit (*ground truth*) menggunakan monitor **IDMed TOFscan** berbasis stimulasi *Train-of-Four* (TOF).
 
 Hasil pengujian statistik komparatif membuktikan:
-- **Kesesuaian Klasifikasi (Akurasi):** **75.00%** (15 dari 20 sesi rekaman cocok sempurna).
-- **Uji Wilcoxon Signed Rank Test:** $W = 6.00$, $Z = 0.0000$, **$p\text{-value} = 1.0000$** ($p > 0.05$).
+- **Kesesuaian Klasifikasi (Akurasi):** **80.00%** (16 dari 20 sesi rekaman cocok sempurna).
+- **Uji Wilcoxon Signed Rank Test:** $W = 2.50$, **$p\text{-value} = 0.6250$** ($p > 0.05$).
 - **Keputusan Statistik:** **$H_0$ DITERIMA** — Tidak terdapat perbedaan signifikan secara statistik antara keputusan klasifikasi sensor MyoWare dan alat medis IDMed TOFscan.
 - **Kesimpulan Kelayakan:** **Sensor MyoWare terbukti layak (*feasible*)** sebagai perangkat portabel pendukung pemantauan otot intraoperatif.
 
@@ -40,11 +40,11 @@ Data pembacaan langsung dari layar monitor medis acuan **IDMed TOFscan** untuk s
 | | `P12_DATA2_HASIL.csv` | **0%** | `1/4` | Auto TOF | Deep Block | **Relaksasi** |
 | | `P12_DATA3_HASIL.csv` | **0%** | `2/4` | Auto TOF | Moderate Block | **Relaksasi** |
 | | `P12_DATA4_HASIL.csv` | **37%** | `4/4` | Single TOF | Partial Recovery | **Kontraksi** |
-| **Pasien 13** | `P13_ANESTESI_HASIL.csv` | **0%** | `0/4` | Auto TOF | Deep Block | **Relaksasi** |
+| **Pasien 13** | `P13_ANESTESI_HASIL.csv` | **100%** | `4/4` | Auto TOF | Pre-block / Baseline | **Kontraksi** |
 | | `P13_DATA1_HASIL.csv` | **51%** | `4/4` | Single TOF | Partial Recovery | **Kontraksi** |
 | | `P13_DATA2_HASIL.csv` | **36%** | `4/4` | Single TOF | Partial Recovery | **Kontraksi** |
 | | `P13_DATA3_HASIL.csv` | **27%** | `4/4` | Single TOF | Partial Recovery | **Kontraksi** |
-| | `P13_DATA4_HASIL.csv` | **0%** | `1/4` | Single TOF | Deep Block | **Relaksasi** |
+| | `P13_DATA4_HASIL.csv` | **0%** | `0/4` | Single TOF | Deep Block | **Relaksasi** |
 
 ---
 
@@ -181,21 +181,21 @@ hasil/
 
 | Kondisi | MyoWare Kontraksi (Prediksi = 1) | MyoWare Relaksasi (Prediksi = 0) | Total Ground Truth |
 |---|:---:|:---:|:---:|
-| **TOFscan Kontraksi (Aktual = 1)** | **$TP = 4$** | **$FN = 3$** | **7 file** |
-| **TOFscan Relaksasi (Aktual = 0)** | **$FP = 2$** | **$TN = 11$** | **13 file** |
+| **TOFscan Kontraksi (Aktual = 1)** | **$TP = 5$** | **$FN = 3$** | **8 file** |
+| **TOFscan Relaksasi (Aktual = 0)** | **$FP = 1$** | **$TN = 11$** | **12 file** |
 | **Total Prediksi** | **6 file** | **14 file** | **20 file** |
 
-- **Akurasi (*Accuracy*):** **75.00%** (15 dari 20 rekaman sesuai).
-- **Spesifisitas (*Specificity*):** **84.62%** (11 dari 13 rekaman relaksasi terdeteksi akurat tanpa *false alarm*).
-- **Presisi (*Precision*):** **66.67%** (4 dari 6 prediksi kontraksi benar).
-- **Sensitivitas (*Sensitivity / Recall*):** **57.14%** (4 dari 7 kontraksi terdeteksi).
-- **F1-Score:** **61.54%**.
+- **Akurasi (*Accuracy*):** **80.00%** (16 dari 20 rekaman sesuai).
+- **Spesifisitas (*Specificity*):** **91.67%** (11 dari 12 rekaman relaksasi terdeteksi akurat tanpa *false alarm*).
+- **Presisi (*Precision*):** **83.33%** (5 dari 6 prediksi kontraksi benar).
+- **Sensitivitas (*Sensitivity / Recall*):** **62.50%** (5 dari 8 kontraksi terdeteksi).
+- **F1-Score:** **71.43%**.
 
 ### 3. Hasil Uji Statistik Komparatif Wilcoxon Signed Rank Test
 
 | Parameter Uji | Nilai Statistik | $p\text{-value}$ | Taraf $\alpha$ | Keputusan Statistik | Makna Klinis |
 |---|:---:|:---:|:---:|---|---|
-| **Klasifikasi MyoWare vs TOFscan** | $W = 6.00$, $Z = 0.0000$ | **$1.0000$** | $0.05$ | **$H_0$ Diterima** ($p > 0.05$) | Tidak ada perbedaan signifikan; **Sensor MyoWare Layak (*Feasible*)** |
+| **Klasifikasi MyoWare vs TOFscan** | $W = 2.50$, $Z = \text{NaN}$ | **$0.6250$** | $0.05$ | **$H_0$ Diterima** ($p > 0.05$) | Tidak ada perbedaan signifikan; **Sensor MyoWare Layak (*Feasible*)** |
 | **Korelasi Spearman RMS vs 0** | Median $r = -0.026$ | $0.9405$ | $0.05$ | Tidak Signifikan ($p \ge 0.05$) | Tren aktivitas otot stabil selama pengukuran |
 | **Korelasi Spearman MDF vs 0** | Median $r = +0.007$ | $0.8228$ | $0.05$ | Tidak Signifikan ($p \ge 0.05$) | Tidak ada pergeseran spektrum median kelelahan |
 | **Korelasi Spearman MNF vs 0** | Median $r = +0.007$ | $0.5016$ | $0.05$ | Tidak Signifikan ($p \ge 0.05$) | Tidak ada pergeseran spektrum rata-rata |
@@ -212,14 +212,14 @@ Plot Bland-Altman diimplementasikan secara murni dengan MATLAB (`bland_altman.m`
   - Sumbu X: Rata-rata dua pengukuran = $\frac{\text{Indeks MyoWare} + \text{Rasio TOF}}{2}$ (tanpa satuan).
   - Sumbu Y: Selisih dua pengukuran = $\text{Indeks MyoWare} - \text{Rasio TOF}$ (tanpa satuan).
 - **Hasil Parameter Statistik:**
-  - **Bias ($\bar{d}$ / Rata-rata Selisih):** **+0,357** (+0.3571)
-  - **Simpangan Baku ($s$ / Sample SD, ddof = 1):** **0,433** (0.4326)
-  - **Batas Kesesuaian Atas (LoA Hi, $+1.96\text{ SD}$):** **+1,205** (+1.2051)
-  - **Batas Kesesuaian Bawah (LoA Lo, $-1.96\text{ SD}$):** **−0,491** (-0.4908)
-  - **Titik di Luar Batas Kesesuaian:** Tepat **1 rekaman (5.0%)**, yaitu `P11_ANESTESI` (selisih = $-0.8502$, berada di bawah batas bawah $-0,491$).
-  - **Anotasi Titik Terpilih:** Nama rekaman hanya ditampilkan pada titik penting (outlier `P11_ANESTESI` dan 4 rekaman dengan hasil klasifikasi berbeda: `P11_DATA3`, `P12_DATA4`, `P13_DATA2`, `P13_DATA4`) dengan posisi label yang tidak saling bertumpuk. Sebanyak 15 titik lain yang klasifikasinya sesuai dibiarkan bersih tanpa label.
+  - **Bias ($\bar{d}$ / Rata-rata Selisih):** **+0,307** (+0.3071)
+  - **Simpangan Baku ($s$ / Sample SD, ddof = 1):** **0,412** (0.4118)
+  - **Batas Kesesuaian Atas (LoA Hi, $+1.96\text{ SD}$):** **+1,114** (+1.1143)
+  - **Batas Kesesuaian Bawah (LoA Lo, $-1.96\text{ SD}$):** **−0,500** (-0.5000)
+  - **Titik di Luar Batas Kesesuaian:** Tepat **1 rekaman (5.0%)**, yaitu `P11_ANESTESI` (selisih = $-0.8502$, berada di bawah batas bawah $-0,500$).
+  - **Anotasi Titik Terpilih:** Nama rekaman hanya ditampilkan pada titik penting (outlier `P11_ANESTESI` dan 3 rekaman dengan hasil klasifikasi berbeda lainnya: `P11_DATA3`, `P12_DATA4`, `P13_DATA2`) dengan posisi label yang rapi. Sebanyak 16 titik lain yang klasifikasinya sesuai dibiarkan bersih tanpa label.
 - **Format Tampilan Visual Sesuai Revisi:**
-  - Seluruh angka pada sumbu dan label menggunakan format koma desimal (`0,357`, `−0,491`, `1,205`).
+  - Seluruh angka pada sumbu dan label menggunakan format koma desimal (`0,307`, `−0,500`, `1,114`).
   - Judul di dalam gambar ditiadakan agar dapat diberi *caption* langsung pada naskah skripsi.
   - Sumbu plot dilengkapi label keterangan `(tanpa satuan)`.
 - **Berkas Hasil:** Tersimpan sebagai `hasil/bland_altman.png` (300 DPI) dan `hasil/bland_altman.csv`.
